@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ image['title'] }}</title>
+</head>
+<body>
+    <a href="/">← Back</a>
+
+    <h1>{{ image['title'] }}</h1>
+    <img src="{{ url_for('static', filename='uploads/' + image['filename']) }}" width="500">
+
+    <p>{{ image['description'] }}</p>
+    <p><strong>Location:</strong> {{ image['location'] }}</p>
+    <p><strong>Date:</strong> {{ image['upload_date'][:10] }}</p>
+
+    <p><strong>Tags:</strong>
+        {% for tag in tags %}
+            <a href="/tag/{{ tag['name'] }}">{{ tag['name'] }}</a>
+        {% endfor %}
+    </p>
+</body>
+</html>

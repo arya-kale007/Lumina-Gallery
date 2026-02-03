@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lumina Gallery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Lumina Gallery</h1>
+    <a href="/upload">Upload New Image</a>
+
+    <div class="gallery">
+        {% for image in images %}
+        <div class="card">
+            <a href="/image/{{ image['id'] }}">
+                <img src="{{ url_for('static', filename='uploads/' + image['filename']) }}">
+            </a>
+            <strong>{{ image['title'] }}</strong>
+            <p>{{ image['description'] }}</p>
+            <small>{{ image['location'] }} | {{ image['upload_date'][:10] }}</small>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
